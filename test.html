@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>父母性别测试</title>
+    <style>
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f5f7fa;
+        }
+        .question {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        button {
+            margin-top: 30px;
+            padding: 14px 40px;
+            font-size: 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #3e8e41;
+        }
+        .loading-page {
+            display: none;
+            margin-top: 80px;
+            text-align: center;
+            font-size: 24px;
+            color: #34495e;
+            position: relative;
+        }
+        .loading-page::before {
+            content: "⚙️";
+            font-size: 60px;
+            display: block;
+            margin: 0 auto 30px;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .result {
+            display: none;
+            margin-top: 50px;
+            font-size: 26px;
+            color: #2c3e50;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+        .result p {
+            margin: 15px 0;
+        }
+        .emoji {
+            font-size: 28px;
+            margin: 0 5px;
+        }
+        h1 {
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧠 父母性别基因测试</h1>
+    <form id="quizForm">
+        <!-- 原有10题（省略） -->
+        <!-- 新增10题如下 -->
+        <div class="question">
+            <p>1. 家里谁更常陪你讨论电子游戏？</p>
+            <label><input type="radio" name="q11" required> 爸爸</label>
+            <label><input type="radio" name="q11"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>2. 谁更擅长教孩子写作业？</p>
+            <label><input type="radio" name="q12" required> 爸爸</label>
+            <label><input type="radio" name="q12"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>3. 谁更喜欢带你看电影？</p>
+            <label><input type="radio" name="q13" required> 爸爸</label>
+            <label><input type="radio" name="q13"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>4. 谁更擅长教你题目？</p>
+            <label><input type="radio" name="q14" required> 爸爸</label>
+            <label><input type="radio" name="q14"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>5. 谁更常陪你？</p>
+            <label><input type="radio" name="q15" required> 爸爸</label>
+            <label><input type="radio" name="q15"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>6. 谁更擅长做手工或DIY项目？</p>
+            <label><input type="radio" name="q16" required> 爸爸</label>
+            <label><input type="radio" name="q16"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>7. 谁更常陪你去运动？</p>
+            <label><input type="radio" name="q17" required> 爸爸</label>
+            <label><input type="radio" name="q17"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>8. 谁更喜欢唱歌？</p>
+            <label><input type="radio" name="q18" required> 爸爸</label>
+            <label><input type="radio" name="q18"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>9. 谁更擅长使用电子产品？</p>
+            <label><input type="radio" name="q19" required> 爸爸</label>
+            <label><input type="radio" name="q19"> 妈妈</label>
+        </div>
+
+        <div class="question">
+            <p>10. 谁更常接送你？</p>
+            <label><input type="radio" name="q20" required> 爸爸</label>
+            <label><input type="radio" name="q20"> 妈妈</label>
+        </div>
+
+        <button type="submit">🚀 开启基因分析</button>
+    </form>
+
+    <div class="loading-page" id="loadingPage">
+        <p>🔬 正在分析您的基因图谱...</p>
+        <p>请耐心等待，系统正在评估...</p>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 隐藏表单并显示评估页面
+            this.style.display = 'none';
+            document.getElementById('loadingPage').style.display = 'block';
+            
+            // 10秒后显示结果
+            setTimeout(function() {
+                document.getElementById('loadingPage').style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+
+                // 生成随机智商值
+                const fatherIQ = Math.floor(Math.random() * (653 - 347 + 1)) + 347;
+                const motherIQ = Math.floor(Math.random() * (774 - 569 + 1)) + 569;
+                const childIQ = Math.floor(Math.random() * (99 - 20 + 1)) + 20;
+
+                // 构建结果内容
+                const resultHTML = `
+                    🧬 经过精密计算：<br><br>
+                    您父亲的性别为：<span class="emoji">👨‍🦳</span> 男<br>
+                    您母亲的性别为：<span class="emoji">👩‍🦳</span> 女<br><br>
+                    🧠 您父亲的智商：<span style="color:#2980b9;">${fatherIQ}</span><br>
+                    🧠 您母亲的智商：<span style="color:#e67e22;">${motherIQ}</span><br><br>
+                    🧬 根据IQ＞200公式计算，父母生出的孩子智商为：<br>
+                    <span style="color:#c0392b; font-size:28px;">${childIQ}</span><br><br>
+                    很抱歉，您的天才父母生出了个笨蛋！
+                `;
+
+                document.getElementById('result').innerHTML = resultHTML;
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
